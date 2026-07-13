@@ -508,7 +508,7 @@
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#details">Details</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#menu">Menu</a></li>
       <li><a href="#registry">Registry</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#rsvp">RSVP</a></li>
@@ -566,20 +566,20 @@
   </div>
 </section>
 
-<section id="gallery">
+<section id="menu">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Gallery</div>
-      <h2>A Few Favorites</h2>
+      <div class="eyebrow">Dinner</div>
+      <h2>The Menu</h2>
       <div class="divider"></div>
     </div>
-    <div class="gallery-grid reveal">
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
-      <div class="g-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>Add Photo</div>
+    <div class="reveal" style="max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);padding:40px;text-align:center;">
+      <div class="eyebrow" style="color:var(--sage);">Entr&eacute;e</div>
+      <h3 style="font-style:italic;font-size:1.6rem;color:var(--wine);margin-top:10px;">Grilled Chicken Breast</h3>
+      <p style="color:var(--ink-soft);font-size:0.95rem;margin-top:6px;">with Dijon-Port Sauce</p>
+      <div class="divider" style="width:40px;margin:26px auto;"></div>
+      <p style="color:var(--ink-soft);font-size:0.95rem;">Colcannon Mashed Potatoes</p>
+      <p style="color:var(--ink-soft);font-size:0.95rem;margin-top:4px;">Haricot Vert</p>
     </div>
   </div>
 </section>
@@ -641,30 +641,18 @@
       <div class="divider"></div>
       <p style="margin-top:18px;color:var(--ink-soft);font-size:0.9rem;letter-spacing:0.05em;text-transform:uppercase;">Please respond by September 3, 2026</p>
     </div>
-    <form class="rsvp-card reveal" id="rsvpForm">
-      <div class="field">
-        <label for="rname">Full Name</label>
-        <input type="text" id="rname" name="name" required>
-      </div>
-      <div class="field">
-        <label>Will you be attending?</label>
-        <div class="radio-row">
-          <label><input type="radio" name="attending" value="yes" checked> Joyfully accept</label>
-          <label><input type="radio" name="attending" value="no"> Regretfully decline</label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="rguests">Number in Your Party</label>
-        <input type="number" id="rguests" name="guests" min="1" value="1">
-      </div>
-      <div class="field">
-        <label for="rnote">Note for the Couple</label>
-        <textarea id="rnote" name="note" placeholder="Song request, allergy, well-wish..."></textarea>
-      </div>
-      <button type="submit" class="btn" style="width:100%;">Send RSVP</button>
-      <div class="rsvp-note">Heads up: this form is front-end only right now — it won't send anywhere until it's connected to a service. See the note below the site for easy options.</div>
-    </form>
-    <div id="rsvp-success" class="reveal">Thank you! Your RSVP has been recorded.</div>
+    <div class="rsvp-card reveal" style="padding:12px;">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdFsouI1wrScOD4qrfqeU8k6qCGswbofrAUUn5Jse3L4g_sFg/viewform?embedded=true"
+        width="100%"
+        height="1100"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        style="display:block;max-width:100%;">
+        Loading…
+      </iframe>
+    </div>
   </div>
 </section>
 
@@ -722,13 +710,7 @@
     });
   });
 
-  // RSVP fake-submit (no backend wired up yet)
-  document.getElementById('rsvpForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    this.style.display = 'none';
-    document.getElementById('rsvp-success').style.display = 'block';
-    document.getElementById('rsvp-success').classList.add('in');
-  });
+
 </script>
 
 </body>
